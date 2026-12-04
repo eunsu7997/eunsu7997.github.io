@@ -40,7 +40,7 @@ h1{cursor:pointer;font-size:clamp(56px,9vw,96px);font-weight:900;letter-spacing:
 .career dd{margin:0}
 .career b{display:block;font-weight:700;font-size:17px}
 .career span{display:block;font-size:14px;color:var(--muted)}
-.intro{margin-top:clamp(40px,7vh,80px)}
+.intro{margin-top:clamp(40px,6vh,64px)}
 .sec{min-width:0;scroll-margin-top:24px}
 .hero{min-width:0}
 html{scroll-behavior:smooth}
@@ -171,6 +171,16 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .arch .lnb{stroke-dasharray:5 4}
 .arch .hd{fill:#8a939b}.arch .hda{fill:var(--accent)}
 .arch .ta{fill:var(--accent);font-size:12px;font-weight:700}
+.feat{margin-top:28px;max-width:760px;padding:18px 20px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);display:grid;gap:6px;justify-items:start}
+.feat p{margin:0!important;max-width:none!important}
+.feat-l{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em}
+.feat-h{font-size:clamp(18px,2vw,22px);font-weight:500;line-height:1.45}
+.feat-h b{color:var(--accent)}
+.feat-s{font-size:14px;color:var(--muted)}
+.feat code,.proj code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.7);padding:0 4px;border-radius:3px}
+.feat-b{margin-top:6px;font-size:14px;font-weight:500;text-decoration:none;color:#fff;background:var(--accent);padding:7px 14px;border-radius:6px}
+.feat-b:hover{filter:brightness(1.1)}
+.feat-b:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
   nav{position:sticky;top:env(safe-area-inset-top,0px);right:auto;border-radius:0;border-width:0 0 1px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));order:-1}
@@ -203,6 +213,12 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
           <div><dt>지향</dt><dd><b>AI 인프라 엔지니어</b><span>Kubernetes · GPU 스케줄링 · LLM 서빙</span></dd></div>
         </dl>
         <p class="reach"><span>eunsu7997@naver.com</span><a href="https://github.com/eunsu7997" target="_blank" rel="noopener">github.com/eunsu7997 ↗</a></p>
+        <div class="feat">
+          <p class="feat-l">대표 실험 · KubeLLM-Ops · k3s · RTX 4060</p>
+          <p class="feat-h">vLLM 추론 엔진을 멈추자 <b>약 13.9초</b> 만에 Kubernetes가 Pod를 <code>Ready=false</code>로 바꿨습니다.</p>
+          <p class="feat-s">실제 추론으로 판정하는 readiness를 넣기 전에는 같은 장애를 150초 넘게 감지하지 못했습니다. 1회 관측 기록입니다.</p>
+          <a class="feat-b" href="https://github.com/eunsu7997/kubellm-ops-public/blob/main/docs/OPERATIONAL-CLOSURE.md" target="_blank" rel="noopener">실험 기록 보기 ↗</a>
+        </div>
         <div class="intro">
     <h2 class="lead">GPU는 <em>놀리지 않고,</em><br><em>근거로</em> 설명하는<br>인프라를 만듭니다.</h2>
           <p>쿠버네티스 위에서 GPU 작업 대기열, LLM 서빙, 배포 전 검사, 장애 분석을 직접 만들고, 실행해서 확인한 숫자만 적었습니다.</p>
@@ -219,7 +235,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <dl>
         <dt>문제</dt><dd>팀마다 GPU를 고정으로 나누면, 한 팀이 쉬는 동안 그 GPU는 놀고 다른 팀은 줄을 섭니다.</dd>
         <dt>한 일</dt><dd>Kueue로 빌려 쓰기(cohort)·되찾기(reclaim)·우선순위 선점 규칙을 설계하고, 시뮬레이션·kind·실제 RTX 4060에서 재현했습니다. 선점 손실은 체크포인트 재개로 줄였습니다.</dd>
-        <dt>결과</dt><dd class="num">완료 243s → 121s · 사용률 50% → 98% · 선점 손실 178s → 12s</dd>
+        <dt>결과</dt><dd class="num">완료 243s → 121s · GPU 슬롯 점유율 50% → 98% (KWOK 시뮬레이션) · 선점 손실 178s → 12s (15초 주기 저장), 종료 신호 때 추가 저장하면 0s</dd>
       </dl>
       <p class="tags"><span>Kubernetes</span><span>Kueue</span><span>KWOK</span><span>kind</span><span>GPU time-slicing</span><span>Python</span></p>
       <a href="https://github.com/eunsu7997/gpu-queue-lab" target="_blank" rel="noopener">저장소 보기 ↗</a>
@@ -229,7 +245,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <dl>
         <dt>문제</dt><dd>GPU 한 장짜리 LLM 서버는 요청이 몰리면 느려지거나 실패하는데, <code>/health</code>는 계속 200을 돌려줘서 "살아 있지만 못 쓰는" 상태를 놓치기 쉽습니다.</dd>
         <dt>한 일</dt><dd>vLLM(RTX 4060)을 Docker·k3s에서 운영하며 실제 추론으로 판정하는 readiness, 429 동시성 제한과 재시도를 넣고, 장애를 일부러 내서 Prometheus·Grafana로 관측했습니다.</dd>
-        <dt>결과</dt><dd class="num">엔진 정지 감지 150s 넘게 못 함 → 13.9s · 최종 오류율 25% → 0% · Pod 삭제 후 새 Pod Ready 83.5s</dd>
+        <dt>결과</dt><dd class="num">엔진 정지 감지 150s+ → 13.9s (k3s) · 40건 중 성공 30 → 40건, 대가로 성공 요청 E2E P99 0.653 → 1.343s (Docker) · Pod 삭제 후 Ready 83.5s</dd>
         <dt>배운 점</dt><dd>120분 관측은 7,190건 성공에도 기준 미달로 FAIL. 결과를 보고 기준을 바꾸지 않았습니다.</dd>
       </dl>
       <p class="tags"><span>vLLM</span><span>FastAPI</span><span>k3s</span><span>Prometheus</span><span>Grafana</span><span>DCGM</span><span>Alertmanager</span></p>
@@ -240,7 +256,8 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <dl>
         <dt>문제</dt><dd>GPU·LLM 워크로드는 배포한 뒤에야 "자원이 안 맞아 안 뜬다"는 걸 알게 되는 경우가 많습니다.</dd>
         <dt>한 일</dt><dd>매니페스트와 클러스터 상태를 배포 전에 읽어 스케줄링 실패 조건을 미리 찾는 Python CLI를 만들었습니다.</dd>
-        <dt>결과</dt><dd class="num">테스트 509개 · CI 통과</dd>
+        <dt>검증</dt><dd>배포 전 GPU 부족(<code>allocatable=0, required=2</code>)을 FAIL로 잡았고, 실제 Kubernetes 스케줄러도 <code>Insufficient nvidia.com/gpu</code>로 Pod를 Pending 처리했습니다. 원인이 일치했습니다.</dd>
+        <dt>결과</dt><dd class="num">사전 판정 = 실제 스케줄러 원인 (MATCH) · 테스트 509개</dd>
       </dl>
       <p class="tags"><span>Python</span><span>CLI</span><span>GitHub Actions</span><span>Kubernetes</span></p>
       <a href="https://github.com/eunsu7997/gpu-deploy-guard" target="_blank" rel="noopener">저장소 보기 ↗</a>
@@ -249,7 +266,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <div class="ph"><b>AI Incident Copilot</b><small>장애 분석 · SK hynix AI 해커톤 출품</small></div>
       <dl>
         <dt>문제</dt><dd>LLM에게 장애 원인을 물으면 그럴듯하지만 근거 없는 답을 내놓을 수 있습니다.</dd>
-        <dt>한 일</dt><dd>LLM은 원인 후보만 내고, 코드가 로그·지표로 근거를 검증하고, 사람이 최종 판단하는 3단계 구조로 설계했습니다.</dd>
+        <dt>한 일</dt><dd>LLM이 원인 후보와 근거 로그 ID를 내면, 코드가 응답 형식과 인용한 로그 ID의 존재를 검사하고, 원인의 타당성은 사람이 판단하는 구조로 설계했습니다.</dd>
         <dt>결과</dt><dd class="num">테스트 25개 · 실제 LLM 실행 기록 4건</dd>
       </dl>
       <p class="tags"><span>LLM</span><span>Python</span><span>테스트 자동화</span></p>
@@ -301,9 +318,9 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
   <hr class="rule">
   <div class="big3">
     <div class="stat"><div class="v">243<em>→</em>121s</div><div class="k">쉬는 팀 GPU를 빌려 쓰자 작업 4개 완료 시간이 절반으로</div><div class="env">KWOK + 실제 Kueue · 집 PC kind에서 250s → 124s로 재현</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/sim/RESULTS.md" target="_blank" rel="noopener">시뮬레이션 기록 ↗</a><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/kind/RESULTS.md" target="_blank" rel="noopener">kind 기록 ↗</a></div></div>
-    <div class="stat"><div class="v">50<em>→</em>98%</div><div class="k">같은 조건에서 평균 GPU 사용률</div><div class="env">KWOK + 실제 Kueue</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/sim/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
-    <div class="stat"><div class="v">25<em>→</em>0%</div><div class="k">LLM 서빙 최종 오류율, 과부하 때 제한된 재시도로</div><div class="env">vLLM · RTX 4060 · 40요청</div><div class="ev"><a href="https://github.com/eunsu7997/kubellm-ops-public/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
-    <div class="stat"><div class="v">178<em>→</em>12s</div><div class="k">선점당한 작업이 잃는 시간, 체크포인트 재개로 단축</div><div class="env">RTX 4060 · PyTorch 학습 · 3회 평균</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/real-gpu-v2/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
+    <div class="stat"><div class="v">50<em>→</em>98%</div><div class="k">작업이 점유한 GPU 슬롯 비율 (같은 조건, 끝날 때까지 평균)</div><div class="env">KWOK 시뮬레이션 + 실제 Kueue</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/sim/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
+    <div class="stat"><div class="v">25<em>→</em>0%</div><div class="k">LLM 서빙 최종 오류율. 40건 중 성공 30 → 40건, 대신 성공 요청 P99 0.653 → 1.343s</div><div class="env">Docker vLLM · RTX 4060 · 429만 최대 2회 재시도</div><div class="ev"><a href="https://github.com/eunsu7997/kubellm-ops-public/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
+    <div class="stat"><div class="v">178<em>→</em>12s</div><div class="k">선점당한 작업이 다시 한 학습 시간 (15초마다 저장). 종료 신호 때 추가 저장하면 0s</div><div class="env">RTX 4060 · PyTorch 학습 · 3회 평균</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/real-gpu-v2/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
   </div>
   <figure class="chart">
     <figcaption><b>사용 중인 GPU 수 (총 4개)</b><span>team-a가 GPU 1개짜리 작업 4개를 제출, team-b는 쉬는 상황</span></figcaption>

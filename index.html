@@ -109,6 +109,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .proj dt{font-size:12px;color:var(--muted);padding-top:3px;white-space:nowrap}
 .proj dd{margin:0;font-size:15px}
 .proj code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:0 4px;border-radius:3px}
+.proj dd.num span{display:block}
 .proj dd.num{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0!important}
 .tags span{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--muted)}
@@ -235,7 +236,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <dl>
         <dt>문제</dt><dd>팀마다 GPU를 고정으로 나누면, 한 팀이 쉬는 동안 그 GPU는 놀고 다른 팀은 줄을 섭니다.</dd>
         <dt>한 일</dt><dd>Kueue로 빌려 쓰기(cohort)·되찾기(reclaim)·우선순위 선점 규칙을 설계하고, 시뮬레이션·kind·실제 RTX 4060에서 재현했습니다. 선점 손실은 체크포인트 재개로 줄였습니다.</dd>
-        <dt>결과</dt><dd class="num">완료 243s → 121s · GPU 슬롯 점유율 50% → 98% (KWOK 시뮬레이션) · 선점 손실 178s → 12s (15초 주기 저장), 종료 신호 때 추가 저장하면 0s</dd>
+        <dt>결과</dt><dd class="num"><span>완료 243s → 121s</span><span>GPU 슬롯 점유율 50% → 98% (KWOK 시뮬레이션)</span><span>선점 손실 178s → 12s (15초 주기 저장), 종료 신호 때 추가 저장하면 0s</span></dd>
       </dl>
       <p class="tags"><span>Kubernetes</span><span>Kueue</span><span>KWOK</span><span>kind</span><span>GPU time-slicing</span><span>Python</span></p>
       <a href="https://github.com/eunsu7997/gpu-queue-lab" target="_blank" rel="noopener">저장소 보기 ↗</a>
@@ -245,7 +246,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <dl>
         <dt>문제</dt><dd>GPU 한 장짜리 LLM 서버는 요청이 몰리면 느려지거나 실패하는데, <code>/health</code>는 계속 200을 돌려줘서 "살아 있지만 못 쓰는" 상태를 놓치기 쉽습니다.</dd>
         <dt>한 일</dt><dd>vLLM(RTX 4060)을 Docker·k3s에서 운영하며 실제 추론으로 판정하는 readiness, 429 동시성 제한과 재시도를 넣고, 장애를 일부러 내서 Prometheus·Grafana로 관측했습니다.</dd>
-        <dt>결과</dt><dd class="num">기존 probe에서 150s 내 재시작 없음 · 추론 기반 readiness에서 13.9s에 Ready=false 관측 (k3s) · 40건 중 성공 30 → 40건, 대가로 성공 요청 E2E P99 0.653 → 1.343s (Docker) · Pod 삭제 후 Ready 83.5s</dd>
+        <dt>결과</dt><dd class="num"><span>기존 probe에서 150s 내 재시작 없음</span><span>추론 기반 readiness에서 13.9s에 Ready=false 관측 (k3s)</span><span>40건 중 성공 30 → 40건, 대가로 성공 요청 E2E P99 0.653 → 1.343s (Docker)</span><span>Pod 삭제 후 Ready 83.5s</span></dd>
         <dt>배운 점</dt><dd>120분 관측은 7,190건 성공에도 기준 미달로 FAIL. 결과를 보고 기준을 바꾸지 않았습니다.</dd>
       </dl>
       <p class="tags"><span>vLLM</span><span>FastAPI</span><span>k3s</span><span>Prometheus</span><span>Grafana</span><span>DCGM</span><span>Alertmanager</span></p>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="유은수 · AI 인프라 엔지니어 포트폴리오 (Kubernetes, GPU 스케줄링, LLM 서빙)">
+<style>body{margin:0}</style>
+<title>유은수 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one bright sheet. Name top-left, a 4-slot GPU node top-right as the menu (the open section is the "scheduled" slot), one panel at the bottom. Light only by choice. */
+:root{
+  --bg:#fbfcfc; --fg:#1b1f23; --muted:#68717a; --line:rgba(27,31,35,.10); --soft:#eef3f3; --accent:#0f8b8d; --accent-soft:#dff1f0; color-scheme:light;
+  --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.shell{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;padding-bottom:clamp(64px,10vh,120px);
+  padding-left:max(clamp(16px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,96px),env(safe-area-inset-right,0px));padding-block:clamp(32px,6vh,56px) 24px}
+.col{flex:1;display:flex;flex-direction:column;gap:clamp(64px,10vh,112px);min-width:0;max-width:1200px}
+.eyebrow{font-size:18px;letter-spacing:.25em;text-transform:uppercase;font-weight:400;margin:0}
+h1{cursor:pointer;font-size:clamp(56px,9vw,96px);font-weight:900;letter-spacing:-.02em;line-height:1;margin:6px 0 0 -.04em}
+.career{display:flex;flex-wrap:wrap;gap:12px 40px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:960px}
+.career div{min-width:0}
+.career dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);margin-bottom:2px}
+.career dd{margin:0}
+.career b{display:block;font-weight:700;font-size:17px}
+.career span{display:block;font-size:14px;color:var(--muted)}
+.intro{margin-top:clamp(40px,7vh,80px)}
+.sec{min-width:0;scroll-margin-top:24px}
+.hero{min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lead{font-size:clamp(32px,4.2vw,51px);font-weight:300;letter-spacing:-.01em;line-height:1.25;margin:0 0 32px;text-wrap:balance}
+.col p{max-width:62ch;margin:0 0 10px}
+.col .sub{color:var(--muted)}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.head h3{font-size:clamp(24px,2.6vw,29px);font-weight:700;margin:0;letter-spacing:-.01em}
+.head span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rule{border:0;border-top:1px solid var(--line);margin:24px 0 20px}
+.label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);row-gap:22px}
+.item{min-width:0}
+.item b{display:block;font-weight:700;font-size:17px}
+.item small{display:block;color:var(--muted);font-size:15px}
+.item .num{font-family:var(--mono);font-size:13px;color:var(--accent);margin-top:4px;font-variant-numeric:tabular-nums}
+.item a{font-size:13px;text-decoration:none;border-bottom:1px solid var(--line);margin-top:4px;display:inline-block}
+.item a:hover{border-color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);row-gap:28px}
+.stat{min-width:0}
+.stat .v{font-size:clamp(26px,3vw,38px);font-weight:300;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .v em{font-style:normal;color:var(--muted);font-size:.6em;margin:0 .15em}
+.stat .k{font-size:14px;color:var(--muted);margin-top:6px}
+.stat .env{font-family:var(--mono);font-size:11px;color:var(--accent);margin-top:2px}
+.timeline{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:10px;max-width:760px}
+.timeline dt{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.timeline dd{margin:0}
+.timeline dd small{color:var(--muted);display:block;font-size:14px}
+.contact{display:grid;gap:14px;max-width:640px}
+.contact a{display:flex;justify-content:space-between;gap:16px;text-decoration:none;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:clamp(18px,2vw,22px);font-weight:300}
+.contact a span{font-family:var(--mono);font-size:13px;color:var(--muted);align-self:center}
+.contact a:hover{border-color:var(--fg)}
+nav{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + clamp(24px,5vh,48px));right:max(clamp(16px,5vw,96px),env(safe-area-inset-right,0px));padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(251,252,252,.92);backdrop-filter:blur(8px)}
+.node{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}
+.node b{font-weight:500;color:var(--accent)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,112px));gap:8px}
+.slot{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;text-decoration:none;color:var(--fg);transition:border-color .2s,background .2s,transform .2s}
+.slot i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.slot i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line);align-self:center}
+.slot span{font-size:13px;font-weight:500;letter-spacing:.06em}
+.slot::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.slot:hover{border-color:var(--accent);transform:translateY(-2px)}
+.slot:hover::before{transform:scaleX(.35)}
+.slot[aria-current]{background:var(--accent-soft);border-color:var(--accent)}
+.slot[aria-current]::before{transform:scaleX(1)}
+.slot[aria-current] i{color:var(--accent)}
+.slot[aria-current] i::after{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lead em{font-style:normal;color:var(--accent);font-weight:400}
+footer{border-top:1px solid var(--line);padding-block:13px;padding-left:max(clamp(16px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,96px),env(safe-area-inset-right,0px));font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer span:last-child{font-family:var(--mono);color:var(--muted)}
+.reach{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.reach span{user-select:all}
+.reach a{text-decoration:none;border-bottom:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin-top:14px!important}
+.flow span{padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.flow span+span::before{content:"→";color:var(--muted);margin:0 8px 0 -2px}
+.flow span+span{border:0;background:none;padding-left:0}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ph b{font-size:19px}
+.ph small{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.proj dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.proj dt{font-size:12px;color:var(--muted);padding-top:3px;white-space:nowrap}
+.proj dd{margin:0;font-size:15px}
+.proj dd.num{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0!important}
+.tags span{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--muted)}
+.proj>a{font-size:13px;text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
+.proj>a:hover{border-color:var(--fg)}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.big3 .v{font-size:clamp(36px,4.4vw,56px)}
+.more{margin-top:28px!important}
+.more b{font-weight:700;margin-right:8px}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.its{min-width:0}
+.gear{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gear li{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--muted);background:#fff;min-width:0}
+.gear b{display:block;font-family:var(--mono);font-size:15px;color:var(--fg);font-weight:500}
+.skl{margin-top:36px!important}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px;max-width:900px}
+.skills div{min-width:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.skills b{display:block;font-size:14px}
+.skills span{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.mail{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mail .addr{font-size:clamp(18px,2vw,22px);font-weight:500;user-select:all;overflow-wrap:anywhere}
+.mail button{font:inherit;font-size:13px;padding:5px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.mail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.projects,.about,.big3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.gear{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:minmax(0,1fr)}}
+.chart{margin:36px 0 0;max-width:900px}
+.chart figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.chart figcaption b{font-size:15px}
+.chart figcaption span{font-size:13px;color:var(--muted)}
+.chart-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 8px 4px}
+.chart svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--mono);font-size:11px}
+.chart svg text{fill:var(--muted)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{stroke:var(--muted);stroke-width:1}
+.chart .l1{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.chart .l4{fill:none;stroke:#b7bec5;stroke-width:3;stroke-dasharray:6 5}
+.chart svg text.t1{fill:var(--accent);font-weight:700;font-family:var(--sans);font-size:13px}
+.chart svg text.t4{fill:var(--fg);font-family:var(--sans);font-size:13px}
+.chart .src{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:8px!important}
+.wip{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid var(--accent);color:var(--accent);margin-left:8px;vertical-align:2px}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  nav{position:sticky;top:env(safe-area-inset-top,0px);right:auto;border-radius:0;border-width:0 0 1px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));order:-1}
+  .shell{position:relative}
+  .intro{margin-top:40px}
+  .career{gap:14px 28px}
+  .sec{scroll-margin-top:96px}
+  .node{margin-bottom:6px}
+  .slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .slot{padding:8px 8px 10px;gap:12px}
+  .slot span{font-size:11px;letter-spacing:.02em}
+  .col{gap:48px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .eyebrow{font-size:13px}
+}
+@media (max-width:420px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <main>
+    <div class="col">
+      <header class="hero">
+        <p class="eyebrow">AI Infrastructure</p>
+        <h1>유은수</h1>
+        <dl class="career">
+          <div><dt>경력</dt><dd><b>ITS 시설물 유지관리 3년 5개월</b><span>도로 CCTV·VDS·VMS·VLS 점검과 장애 복구</span></dd></div>
+          <div><dt>교육</dt><dd><b>SK 알레프 AI 인프라 과정</b><span>2026.12 수료 예정</span></dd></div>
+          <div><dt>지향</dt><dd><b>AI 인프라 엔지니어</b><span>Kubernetes · GPU 스케줄링 · LLM 서빙</span></dd></div>
+        </dl>
+        <p class="reach"><span>eunsu7997@naver.com</span><a href="https://github.com/eunsu7997" target="_blank" rel="noopener">github.com/eunsu7997 ↗</a></p>
+        <div class="intro">
+    <h2 class="lead">GPU는 <em>놀리지 않고,</em><br><em>근거로</em> 설명하는<br>인프라를 만듭니다.</h2>
+          <p>쿠버네티스 위에서 GPU 작업 대기열, LLM 서빙, 배포 전 검사, 장애 분석을 직접 만들고, 실행해서 확인한 숫자만 적었습니다.</p>
+        </div>
+      </header>
+      <section class="sec" id="projects">
+  <div class="head"><h3>프로젝트</h3><span>Projects</span></div>
+  <p>AI 모델이 GPU에서 돌고 서비스로 나가기까지, 단계마다 문제 하나를 골라 직접 만들고 검증했습니다.</p>
+  <p class="flow"><span>배포 전 검사</span><span>GPU 스케줄링</span><span>LLM 서빙</span><span>장애 분석</span></p>
+  <hr class="rule">
+  <div class="projects">
+    <article class="proj">
+      <div class="ph"><b>GPU Queue Lab</b><small>GPU 스케줄링</small></div>
+      <dl>
+        <dt>문제</dt><dd>팀마다 GPU를 고정으로 나누면, 한 팀이 쉬는 동안 그 GPU는 놀고 다른 팀은 줄을 섭니다.</dd>
+        <dt>한 일</dt><dd>Kueue로 팀별 대기열을 만들고, 쉬는 팀의 GPU를 빌려 쓰고(cohort) 주인이 오면 되찾고(reclaim) 급한 작업이 먼저 들어가는(우선순위 선점) 규칙을 설계했습니다. 같은 실험을 시뮬레이션, 집 PC kind, 실제 RTX 4060에서 다시 돌렸고, 선점 손실을 줄이려고 체크포인트 재개를 붙였습니다.</dd>
+        <dt>결과</dt><dd class="num">완료 243s → 121s · 사용률 50% → 98% · 선점 손실 178s → 12s</dd>
+      </dl>
+      <p class="tags"><span>Kubernetes</span><span>Kueue</span><span>KWOK</span><span>kind</span><span>GPU time-slicing</span><span>Python</span></p>
+      <a href="https://github.com/eunsu7997/gpu-queue-lab" target="_blank" rel="noopener">저장소 보기 ↗</a>
+    </article>
+    <article class="proj">
+      <div class="ph"><b>KubeLLM-Ops<span class="wip">진행 중</span></b><small>LLM 서빙</small></div>
+      <dl>
+        <dt>문제</dt><dd>LLM 서버가 죽거나 느려졌을 때, 운영자가 알아채고 자동으로 복구되는지 확인할 방법이 필요했습니다.</dd>
+        <dt>한 일</dt><dd>FastAPI 게이트웨이 뒤에 vLLM 서빙을 두고 쿠버네티스 probe로 상태를 확인하게 했습니다. Prometheus·Grafana로 응답 지연(TTFT, TPOT)을 보고, Pod를 일부러 죽이는 장애 실험과 부하 테스트를 했습니다.</dd>
+        <dt>결과</dt><dd class="num">Pod 삭제 후 약 9s 내 복구</dd>
+      </dl>
+      <p class="tags"><span>vLLM</span><span>FastAPI</span><span>Docker Compose</span><span>kind</span><span>Prometheus</span><span>Grafana</span></p>
+      <p class="sub note">집 PC(RTX 4060)에서 마무리 중이라 저장소는 정리 후 공개합니다.</p>
+    </article>
+    <article class="proj">
+      <div class="ph"><b>GPU Deploy Guard</b><small>배포 전 검사</small></div>
+      <dl>
+        <dt>문제</dt><dd>GPU·LLM 워크로드는 배포한 뒤에야 "자원이 안 맞아 안 뜬다"는 걸 알게 되는 경우가 많습니다.</dd>
+        <dt>한 일</dt><dd>배포 전에 그 워크로드가 실제로 올라갈 수 있는지 검사하는 CLI를 만들고, 모든 변경을 GitHub Actions에서 자동 테스트하게 했습니다.</dd>
+        <dt>결과</dt><dd class="num">테스트 509개 · CI 통과</dd>
+      </dl>
+      <p class="tags"><span>Python</span><span>CLI</span><span>GitHub Actions</span><span>Kubernetes</span></p>
+      <a href="https://github.com/eunsu7997/gpu-deploy-guard" target="_blank" rel="noopener">저장소 보기 ↗</a>
+    </article>
+    <article class="proj">
+      <div class="ph"><b>AI Incident Copilot</b><small>장애 분석 · SK hynix AI 해커톤 출품</small></div>
+      <dl>
+        <dt>문제</dt><dd>LLM에게 장애 원인을 물으면 그럴듯하지만 근거 없는 답을 내놓을 수 있습니다.</dd>
+        <dt>한 일</dt><dd>LLM은 원인 후보만 내고, 코드가 로그·지표로 근거를 검증하고, 최종 판단은 사람이 하는 3단계 구조로 설계했습니다. 이후 보안 보완판(v2)까지 반영했습니다.</dd>
+        <dt>결과</dt><dd class="num">테스트 25개 · 실제 LLM 실행 기록 4건</dd>
+      </dl>
+      <p class="tags"><span>LLM</span><span>Python</span><span>테스트 자동화</span></p>
+      <a href="https://github.com/eunsu7997/incident-copilot" target="_blank" rel="noopener">저장소 보기 ↗</a>
+    </article>
+  </div>
+      </section>
+      <section class="sec" id="results">
+  <div class="head"><h3>숫자로 본 결과</h3><span>Results</span></div>
+  <p>GPU Queue Lab의 같은 실험을 시뮬레이션, 집 PC 클러스터, 실제 GPU에서 다시 돌렸습니다.</p>
+  <hr class="rule">
+  <div class="big3">
+    <div class="stat"><div class="v">243<em>→</em>121s</div><div class="k">쉬는 팀 GPU를 빌려 쓰자 작업 4개 완료 시간이 절반으로</div><div class="env">KWOK + 실제 Kueue · 집 PC kind에서 250s → 124s로 재현</div></div>
+    <div class="stat"><div class="v">50<em>→</em>98%</div><div class="k">같은 조건에서 평균 GPU 사용률</div><div class="env">KWOK + 실제 Kueue</div></div>
+    <div class="stat"><div class="v">178<em>→</em>12s</div><div class="k">선점당한 작업이 잃는 시간, 체크포인트 재개로 단축</div><div class="env">실제 워크로드 v2</div></div>
+  </div>
+  <figure class="chart">
+    <figcaption><b>사용 중인 GPU 수 (총 4개)</b><span>team-a가 GPU 1개짜리 작업 4개를 제출, team-b는 쉬는 상황</span></figcaption>
+    <div class="chart-box">
+    <svg viewBox="0 0 720 250" role="img" aria-label="빌려 쓰기를 켜면 GPU 4개를 모두 써서 121초에 끝나고, 엄격한 할당량에서는 GPU 2개만 써서 243초에 끝난다">
+      <line x1="48" y1="210.0" x2="700" y2="210.0" class="grid"/><text x="40" y="214.0" text-anchor="end">0</text><line x1="48" y1="120.0" x2="700" y2="120.0" class="grid"/><text x="40" y="124.0" text-anchor="end">2</text><line x1="48" y1="30.0" x2="700" y2="30.0" class="grid"/><text x="40" y="34.0" text-anchor="end">4</text><line x1="48.0" y1="210" x2="48.0" y2="214" class="ax"/><text x="48.0" y="230" text-anchor="middle">0s</text><line x1="198.5" y1="210" x2="198.5" y2="214" class="ax"/><text x="198.5" y="230" text-anchor="middle">60s</text><line x1="348.9" y1="210" x2="348.9" y2="214" class="ax"/><text x="348.9" y="230" text-anchor="middle">120s</text><line x1="499.4" y1="210" x2="499.4" y2="214" class="ax"/><text x="499.4" y="230" text-anchor="middle">180s</text><line x1="649.8" y1="210" x2="649.8" y2="214" class="ax"/><text x="649.8" y="230" text-anchor="middle">240s</text>
+      <path d="M48,210.0 H53.0 V120.0 H657.4 V210.0 H700" class="l4"/>
+      <path d="M48,210.0 H53.0 V30.0 H351.4 V210.0 H424.2" class="l1"/>
+      <text x="198.5" y="22.0" class="t1" text-anchor="middle">빌려 쓰기 켬 · 4개 모두 사용 · 121s 완료</text>
+      <text x="504.4" y="112.0" class="t4" text-anchor="middle">엄격한 할당량 · 2개만 사용 · 243s 완료</text>
+    </svg>
+    </div>
+    <p class="src">출처: GPU Queue Lab S1·S4 실험, KWOK 가짜 노드 + 실제 Kueue v0.20 (2026.10)</p>
+  </figure>
+  <p class="more"><b>함께 확인한 것</b> RTX 4060을 4개로 쪼개(time-slicing) 동시에 돌리면 혼자 돌릴 때보다 처리량이 24% 낮았습니다. GPU를 나눠 쓰는 데도 비용이 있다는 근거입니다.</p>
+  <p class="sub">한계: 시뮬레이션은 노드 2대·팀 2개 규모이고, WSL2에서는 MPS를 실행할 수 없어 측정하지 못했습니다.</p>
+      </section>
+      <section class="sec" id="about">
+  <div class="head"><h3>소개</h3><span>About</span></div>
+  <p>도로 위 장비를 멈추지 않게 하던 일에서, GPU와 AI 서비스를 멈추지 않게 하는 일로 옮겨 가고 있습니다.</p>
+  <hr class="rule">
+  <div class="about">
+    <div class="its">
+      <p class="label">ITS 현장 유지보수 · 3년 5개월</p>
+      <p>도로에 설치된 지능형 교통 시설물을 점검하고, 장애가 나면 현장에 나가 원인을 찾아 복구했습니다.</p>
+      <ul class="gear">
+        <li><b>CCTV</b>교통 감시 카메라</li>
+        <li><b>VDS</b>차량 검지기</li>
+        <li><b>VMS</b>도로 전광 표지</li>
+        <li><b>VLS</b>가변 속도 제한 표지</li>
+      </ul>
+      <p class="sub">장애를 감지하고, 원인을 좁히고, 복구한 뒤 기록하는 순서는 지금 쿠버네티스 위에서 하는 일과 같습니다.</p>
+    </div>
+    <dl class="timeline">
+      <dt>3년 5개월</dt><dd>ITS 시설물 유지관리<small>CCTV·VDS·VMS·VLS 점검과 장애 복구</small></dd>
+      <dt>2026.10</dt><dd>GPU Queue Lab 완성<small>시뮬레이션 → 집 PC kind → 실제 GPU까지 같은 실험 재현</small></dd>
+      <dt>2026.10</dt><dd>AI 대회 2건 출전<small>SK hynix AI 해커톤(AI Incident Copilot 출품), AI TOP 100 예선</small></dd>
+      <dt>2026.12</dt><dd>SK 알레프 AI 인프라 과정 수료 예정<small>집 PC(RTX 4060)에서 vLLM 서빙과 실제 GPU 검증 병행</small></dd>
+    </dl>
+  </div>
+  <p class="label skl">기술</p>
+  <div class="skills">
+    <div><b>컨테이너·오케스트레이션</b><span>Kubernetes · kind · k3s · Docker · Docker Compose</span></div>
+    <div><b>GPU·스케줄링</b><span>Kueue · NVIDIA device plugin · time-slicing · KWOK</span></div>
+    <div><b>LLM 서빙</b><span>vLLM · FastAPI</span></div>
+    <div><b>관측·자동화</b><span>Prometheus · Grafana · GitHub Actions · Python · PowerShell</span></div>
+  </div>
+      </section>
+      <section class="sec" id="contact">
+  <div class="head"><h3>연락</h3><span>Contact</span></div>
+  <p>코드와 실험 기록은 모두 GitHub에 있습니다.</p>
+  <hr class="rule">
+  <div class="contact">
+    <div class="mail"><span class="addr" id="mail">eunsu7997@naver.com</span><button type="button" id="copy">복사</button></div>
+    <a href="https://github.com/eunsu7997" target="_blank" rel="noopener">GitHub <span>eunsu7997 ↗</span></a>
+    <a href="https://github.com/eunsu7997/gpu-queue-lab" target="_blank" rel="noopener">GPU Queue Lab <span>repo ↗</span></a>
+    <a href="https://github.com/eunsu7997/incident-copilot" target="_blank" rel="noopener">AI Incident Copilot <span>repo ↗</span></a>
+  </div>
+      </section>
+    </div>
+  </main>
+  <nav aria-label="섹션">
+    <p class="node"><span>node-0 · gpu: 4</span><b id="util">0/4 scheduled</b></p>
+    <div class="slots">
+      <a class="slot" href="#projects"><i>GPU 0</i><span>PROJECTS</span></a>
+      <a class="slot" href="#results"><i>GPU 1</i><span>RESULTS</span></a>
+      <a class="slot" href="#about"><i>GPU 2</i><span>ABOUT</span></a>
+      <a class="slot" href="#contact"><i>GPU 3</i><span>CONTACT</span></a>
+    </div>
+  </nav>
+  <footer><span>© 2026 유은수</span><span>kueue v0.20 · built on RTX 4060</span></footer>
+</div>
+
+<script>
+(function(){
+  var slots=[].slice.call(document.querySelectorAll(".slot"));
+  var util=document.getElementById("util");
+  function mark(id){
+    var n=0;
+    slots.forEach(function(a){ var on=a.getAttribute("href")==="#"+id; if(on){a.setAttribute("aria-current","true");n=1;} else a.removeAttribute("aria-current"); });
+    util.textContent=n+"/4 scheduled";
+  }
+  var secs=[].slice.call(document.querySelectorAll(".sec,.hero"));
+  function spy(){
+    var y=window.innerHeight*0.4, cur="hero";
+    secs.forEach(function(el){ if(el.getBoundingClientRect().top<=y) cur=el.id||"hero"; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur="contact";
+    mark(cur);
+  }
+  var cb=document.getElementById("copy");
+  cb.addEventListener("click",function(){
+    var t=document.getElementById("mail").textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("mail"));var w=getSelection();w.removeAllRanges();w.addRange(r);cb.textContent="선택됨";}
+    try{navigator.clipboard.writeText(t).then(function(){cb.textContent="복사됨";},sel);}catch(e){sel();}
+    setTimeout(function(){cb.textContent="복사";},1800);
+  });
+  window.addEventListener("scroll",spy,{passive:true});
+  window.addEventListener("resize",spy);
+  spy();
+})();
+</script>
+</body>
+</html>

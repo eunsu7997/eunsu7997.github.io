@@ -20,7 +20,7 @@
 <style>
 /* Layout: one bright sheet. Name top-left, a 4-slot GPU node top-right as the menu (the open section is the "scheduled" slot), one panel at the bottom. Light only by choice. */
 :root{
-  --bg:#fbfcfc; --fg:#1b1f23; --muted:#68717a; --line:rgba(27,31,35,.10); --soft:#eef3f3; --accent:#0f8b8d; --accent-soft:#dff1f0; color-scheme:light;
+  --bg:#fbfcfc; --fg:#1b1f23; --muted:#5f6870; --line:rgba(27,31,35,.10); --soft:#eef3f3; --accent:#0a6f71; --accent-soft:#dff1f0; color-scheme:light;
   --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
@@ -36,7 +36,7 @@ main{flex:1;display:flex;padding-bottom:clamp(64px,10vh,120px);
 h1{cursor:pointer;font-size:clamp(56px,9vw,96px);font-weight:900;letter-spacing:-.02em;line-height:1;margin:6px 0 0 -.04em}
 .career{display:flex;flex-wrap:wrap;gap:12px 40px;margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:960px}
 .career div{min-width:0}
-.career dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);margin-bottom:2px}
+.career dt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);margin-bottom:2px}
 .career dd{margin:0}
 .career b{display:block;font-weight:700;font-size:17px}
 .career span{display:block;font-size:14px;color:var(--muted)}
@@ -65,7 +65,7 @@ html{scroll-behavior:smooth}
 .stat .v{font-size:clamp(26px,3vw,38px);font-weight:300;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat .v em{font-style:normal;color:var(--muted);font-size:.6em;margin:0 .15em}
 .stat .k{font-size:14px;color:var(--muted);margin-top:6px}
-.stat .env{font-family:var(--mono);font-size:11px;color:var(--accent);margin-top:2px}
+.stat .env{font-family:var(--mono);font-size:12px;color:var(--accent);margin-top:2px}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:10px;max-width:760px}
 .timeline dt{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
 .timeline dd{margin:0}
@@ -75,11 +75,11 @@ html{scroll-behavior:smooth}
 .contact a span{font-family:var(--mono);font-size:13px;color:var(--muted);align-self:center}
 .contact a:hover{border-color:var(--fg)}
 nav{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + clamp(24px,5vh,48px));right:max(clamp(16px,5vw,96px),env(safe-area-inset-right,0px));padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(251,252,252,.92);backdrop-filter:blur(8px)}
-.node{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}
+.node{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}
 .node b{font-weight:500;color:var(--accent)}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,112px));gap:8px}
 .slot{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;text-decoration:none;color:var(--fg);transition:border-color .2s,background .2s,transform .2s}
-.slot i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.slot i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
 .slot i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line);align-self:center}
 .slot span{font-size:13px;font-weight:500;letter-spacing:.06em}
 .slot::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
@@ -91,7 +91,7 @@ nav{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + clamp(24px,
 .slot[aria-current] i::after{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .lead em{font-style:normal;color:var(--accent);font-weight:400}
-footer{border-top:1px solid var(--line);padding-block:13px;padding-left:max(clamp(16px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,96px),env(safe-area-inset-right,0px));font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-block:13px;padding-left:max(clamp(16px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,96px),env(safe-area-inset-right,0px));font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .reach{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
 .reach span{user-select:all}
@@ -104,14 +104,14 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .proj{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:12px}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .ph b{font-size:19px}
-.ph small{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.ph small{font-family:var(--mono);font-size:12px;color:var(--accent)}
 .proj dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
 .proj dt{font-size:12px;color:var(--muted);padding-top:3px;white-space:nowrap}
 .proj dd{margin:0;font-size:15px}
 .proj code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:0 4px;border-radius:3px}
 .proj dd.num{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0!important}
-.tags span{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--muted)}
+.tags span{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--muted)}
 .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0!important}
 .links a,.proj>a{font-size:13px;text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
 .links a:hover,.proj>a:hover{border-color:var(--fg)}
@@ -141,7 +141,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .chart figcaption b,.arch figcaption b{font-size:15px}
 .chart figcaption span,.arch figcaption span{font-size:13px;color:var(--muted)}
 .chart-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 8px 4px}
-.chart svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--mono);font-size:11px}
+.chart svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--mono);font-size:12px}
 .chart svg text{fill:var(--muted)}
 .chart .grid{stroke:var(--line);stroke-width:1}
 .chart .ax{stroke:var(--muted);stroke-width:1}
@@ -149,8 +149,8 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .chart .l4{fill:none;stroke:#b7bec5;stroke-width:3;stroke-dasharray:6 5}
 .chart svg text.t1{fill:var(--accent);font-weight:700;font-family:var(--sans);font-size:13px}
 .chart svg text.t4{fill:var(--fg);font-family:var(--sans);font-size:13px}
-.chart .src{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:8px!important}
-.wip{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid var(--accent);color:var(--accent);margin-left:8px;vertical-align:2px}
+.chart .src{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:8px!important}
+.wip{font-family:var(--mono);font-size:12px;padding:1px 6px;border-radius:4px;border:1px solid var(--accent);color:var(--accent);margin-left:8px;vertical-align:2px}
 .ev{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
 .ev a,.inl,.src a{font-size:12px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
 .ev a:hover,.inl:hover,.src a:hover{border-color:var(--fg)}
@@ -162,7 +162,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .arch .bx rect.acc{stroke:var(--accent)}
 .arch .h{fill:var(--fg);font-size:14px;font-weight:700}
 .arch .m{fill:var(--muted);font-size:12px}
-.arch .cap{fill:var(--accent);font-family:var(--mono);font-size:11px}
+.arch .cap{fill:var(--accent);font-family:var(--mono);font-size:12px}
 .arch .ga{fill:var(--accent)}
 .arch .gb{fill:#fff;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
 .arch .gt{fill:#fff;font-size:12px;font-weight:700}
@@ -181,7 +181,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
   .node{margin-bottom:6px}
   .slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .slot{padding:8px 8px 10px;gap:12px}
-  .slot span{font-size:11px;letter-spacing:.02em}
+  .slot span{font-size:12px;letter-spacing:.02em}
   .col{gap:48px}
   .grid{grid-template-columns:minmax(0,1fr)}
   .eyebrow{font-size:13px}
@@ -218,7 +218,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <div class="ph"><b>GPU Queue Lab</b><small>GPU 스케줄링</small></div>
       <dl>
         <dt>문제</dt><dd>팀마다 GPU를 고정으로 나누면, 한 팀이 쉬는 동안 그 GPU는 놀고 다른 팀은 줄을 섭니다.</dd>
-        <dt>한 일</dt><dd>Kueue로 팀별 대기열을 만들고, 쉬는 팀의 GPU를 빌려 쓰고(cohort) 주인이 오면 되찾고(reclaim) 급한 작업이 먼저 들어가는(우선순위 선점) 규칙을 설계했습니다. 같은 실험을 시뮬레이션, 집 PC kind, 실제 RTX 4060에서 다시 돌렸고, 선점 손실을 줄이려고 체크포인트 재개를 붙였습니다.</dd>
+        <dt>한 일</dt><dd>Kueue로 빌려 쓰기(cohort)·되찾기(reclaim)·우선순위 선점 규칙을 설계하고, 시뮬레이션·kind·실제 RTX 4060에서 재현했습니다. 선점 손실은 체크포인트 재개로 줄였습니다.</dd>
         <dt>결과</dt><dd class="num">완료 243s → 121s · 사용률 50% → 98% · 선점 손실 178s → 12s</dd>
       </dl>
       <p class="tags"><span>Kubernetes</span><span>Kueue</span><span>KWOK</span><span>kind</span><span>GPU time-slicing</span><span>Python</span></p>
@@ -228,9 +228,9 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <div class="ph"><b>KubeLLM-Ops</b><small>LLM 서빙</small></div>
       <dl>
         <dt>문제</dt><dd>GPU 한 장짜리 LLM 서버는 요청이 몰리면 느려지거나 실패하는데, <code>/health</code>는 계속 200을 돌려줘서 "살아 있지만 못 쓰는" 상태를 놓치기 쉽습니다.</dd>
-        <dt>한 일</dt><dd>FastAPI 게이트웨이와 vLLM(Qwen2.5-0.5B, RTX 4060)을 Docker와 k3s에서 운영했습니다. 1토큰 추론을 2초 기한으로 보내는 readiness를 liveness와 분리하고, 과부하 때 429와 Retry-After로 막는 동시성 제한과 제한된 재시도를 넣었습니다. 실패한 요청까지 분모에 넣어 SLO를 판정하고, Prometheus·Grafana·DCGM으로 관측하며 Pod 삭제, 모델 로드 실패, GPU 부족 장애를 일부러 냈습니다.</dd>
+        <dt>한 일</dt><dd>vLLM(RTX 4060)을 Docker·k3s에서 운영하며 실제 추론으로 판정하는 readiness, 429 동시성 제한과 재시도를 넣고, 장애를 일부러 내서 Prometheus·Grafana로 관측했습니다.</dd>
         <dt>결과</dt><dd class="num">엔진 정지 감지 150s 넘게 못 함 → 13.9s · 최종 오류율 25% → 0% · Pod 삭제 후 새 Pod Ready 83.5s</dd>
-        <dt>배운 점</dt><dd>120분 장시간 관측에서 7,190건이 성공했지만, 미리 정한 기준에 걸려 FAIL로 판정했고 기준은 바꾸지 않았습니다.</dd>
+        <dt>배운 점</dt><dd>120분 관측은 7,190건 성공에도 기준 미달로 FAIL. 결과를 보고 기준을 바꾸지 않았습니다.</dd>
       </dl>
       <p class="tags"><span>vLLM</span><span>FastAPI</span><span>k3s</span><span>Prometheus</span><span>Grafana</span><span>DCGM</span><span>Alertmanager</span></p>
       <p class="links"><a href="https://github.com/eunsu7997/kubellm-ops-public" target="_blank" rel="noopener">저장소 보기 ↗</a><a href="https://eunsu7997.github.io/kubellm-ops-v17.pdf" target="_blank" rel="noopener">발표 자료 32장 (PDF) ↗</a></p>
@@ -239,7 +239,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <div class="ph"><b>GPU Deploy Guard</b><small>배포 전 검사</small></div>
       <dl>
         <dt>문제</dt><dd>GPU·LLM 워크로드는 배포한 뒤에야 "자원이 안 맞아 안 뜬다"는 걸 알게 되는 경우가 많습니다.</dd>
-        <dt>한 일</dt><dd>매니페스트와 클러스터 상태를 배포 전에 읽어, 지원 범위 안의 스케줄링 실패 조건을 미리 찾아내는 Python CLI를 만들었습니다. 모든 변경은 GitHub Actions에서 자동 테스트합니다.</dd>
+        <dt>한 일</dt><dd>매니페스트와 클러스터 상태를 배포 전에 읽어 스케줄링 실패 조건을 미리 찾는 Python CLI를 만들었습니다.</dd>
         <dt>결과</dt><dd class="num">테스트 509개 · CI 통과</dd>
       </dl>
       <p class="tags"><span>Python</span><span>CLI</span><span>GitHub Actions</span><span>Kubernetes</span></p>
@@ -249,7 +249,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <div class="ph"><b>AI Incident Copilot</b><small>장애 분석 · SK hynix AI 해커톤 출품</small></div>
       <dl>
         <dt>문제</dt><dd>LLM에게 장애 원인을 물으면 그럴듯하지만 근거 없는 답을 내놓을 수 있습니다.</dd>
-        <dt>한 일</dt><dd>LLM은 원인 후보만 내고, 코드가 로그·지표로 근거를 검증하고, 최종 판단은 사람이 하는 3단계 구조로 설계했습니다. 이후 보안 보완판(v2)까지 반영했습니다.</dd>
+        <dt>한 일</dt><dd>LLM은 원인 후보만 내고, 코드가 로그·지표로 근거를 검증하고, 사람이 최종 판단하는 3단계 구조로 설계했습니다.</dd>
         <dt>결과</dt><dd class="num">테스트 25개 · 실제 LLM 실행 기록 4건</dd>
       </dl>
       <p class="tags"><span>LLM</span><span>Python</span><span>테스트 자동화</span></p>

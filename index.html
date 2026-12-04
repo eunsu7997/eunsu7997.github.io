@@ -187,7 +187,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
   .shell{position:relative}
   .intro{margin-top:40px}
   .career{gap:14px 28px}
-  .sec{scroll-margin-top:96px}
+  .sec{scroll-margin-top:128px}
   .node{margin-bottom:6px}
   .slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .slot{padding:8px 8px 10px;gap:12px}
@@ -216,7 +216,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
         <div class="feat">
           <p class="feat-l">대표 실험 · KubeLLM-Ops · k3s · RTX 4060</p>
           <p class="feat-h">vLLM 추론 엔진을 멈추자 <b>약 13.9초</b> 만에 Kubernetes가 Pod를 <code>Ready=false</code>로 바꿨습니다.</p>
-          <p class="feat-s">실제 추론으로 판정하는 readiness를 넣기 전에는 같은 장애를 150초 넘게 감지하지 못했습니다. 1회 관측 기록입니다.</p>
+          <p class="feat-s">기존 probe로는 같은 장애에서 150초 안에 재시작이 일어나지 않았고, 실제 추론으로 판정하는 readiness로 바꾼 뒤 처음 관측한 결과입니다. 1회 관측 기록입니다.</p>
           <a class="feat-b" href="https://github.com/eunsu7997/kubellm-ops-public/blob/main/docs/OPERATIONAL-CLOSURE.md" target="_blank" rel="noopener">실험 기록 보기 ↗</a>
         </div>
         <div class="intro">
@@ -245,7 +245,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <dl>
         <dt>문제</dt><dd>GPU 한 장짜리 LLM 서버는 요청이 몰리면 느려지거나 실패하는데, <code>/health</code>는 계속 200을 돌려줘서 "살아 있지만 못 쓰는" 상태를 놓치기 쉽습니다.</dd>
         <dt>한 일</dt><dd>vLLM(RTX 4060)을 Docker·k3s에서 운영하며 실제 추론으로 판정하는 readiness, 429 동시성 제한과 재시도를 넣고, 장애를 일부러 내서 Prometheus·Grafana로 관측했습니다.</dd>
-        <dt>결과</dt><dd class="num">엔진 정지 감지 150s+ → 13.9s (k3s) · 40건 중 성공 30 → 40건, 대가로 성공 요청 E2E P99 0.653 → 1.343s (Docker) · Pod 삭제 후 Ready 83.5s</dd>
+        <dt>결과</dt><dd class="num">기존 probe에서 150s 내 재시작 없음 · 추론 기반 readiness에서 13.9s에 Ready=false 관측 (k3s) · 40건 중 성공 30 → 40건, 대가로 성공 요청 E2E P99 0.653 → 1.343s (Docker) · Pod 삭제 후 Ready 83.5s</dd>
         <dt>배운 점</dt><dd>120분 관측은 7,190건 성공에도 기준 미달로 FAIL. 결과를 보고 기준을 바꾸지 않았습니다.</dd>
       </dl>
       <p class="tags"><span>vLLM</span><span>FastAPI</span><span>k3s</span><span>Prometheus</span><span>Grafana</span><span>DCGM</span><span>Alertmanager</span></p>

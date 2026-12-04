@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="유은수 · AI 인프라 엔지니어 포트폴리오 (Kubernetes, GPU 스케줄링, LLM 서빙)">
+<meta name="description" content="유은수 · AI 인프라 엔지니어 포트폴리오. Kubernetes GPU 스케줄링(Kueue), vLLM 서빙 운영, 배포 전 검사, 장애 분석.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eunsu7997.github.io/">
+<meta property="og:title" content="유은수 · AI 인프라 엔지니어 포트폴리오">
+<meta property="og:description" content="ITS 시설물 유지관리 3년 5개월. Kubernetes GPU 스케줄링, vLLM 서빙 운영, 직접 돌려 잰 숫자와 원본 기록.">
+<meta property="og:image" content="https://eunsu7997.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>body{margin:0}</style>
 <title>유은수 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,13 +108,16 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .proj dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
 .proj dt{font-size:12px;color:var(--muted);padding-top:3px;white-space:nowrap}
 .proj dd{margin:0;font-size:15px}
+.proj code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:0 4px;border-radius:3px}
 .proj dd.num{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0!important}
 .tags span{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--muted)}
-.proj>a{font-size:13px;text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
-.proj>a:hover{border-color:var(--fg)}
-.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.big3 .v{font-size:clamp(36px,4.4vw,56px)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0!important}
+.links a,.proj>a{font-size:13px;text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
+.links a:hover,.proj>a:hover{border-color:var(--fg)}
+.big3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.big3 .v{font-size:clamp(34px,3.6vw,50px)}
+@media (max-width:1200px){.big3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .more{margin-top:28px!important}
 .more b{font-weight:700;margin-right:8px}
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
@@ -126,9 +137,9 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 @media (max-width:900px){.projects,.about,.big3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.gear{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:minmax(0,1fr)}}
 .chart{margin:36px 0 0;max-width:900px}
-.chart figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
-.chart figcaption b{font-size:15px}
-.chart figcaption span{font-size:13px;color:var(--muted)}
+.chart figcaption,.arch figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.chart figcaption b,.arch figcaption b{font-size:15px}
+.chart figcaption span,.arch figcaption span{font-size:13px;color:var(--muted)}
 .chart-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 8px 4px}
 .chart svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--mono);font-size:11px}
 .chart svg text{fill:var(--muted)}
@@ -140,6 +151,26 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
 .chart svg text.t4{fill:var(--fg);font-family:var(--sans);font-size:13px}
 .chart .src{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:8px!important}
 .wip{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid var(--accent);color:var(--accent);margin-left:8px;vertical-align:2px}
+.ev{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.ev a,.inl,.src a{font-size:12px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.ev a:hover,.inl:hover,.src a:hover{border-color:var(--fg)}
+.arch{margin:36px 0 0}
+.arch svg{min-width:640px;font-family:var(--sans)}
+.arch .cohort{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 5}
+.arch .pool{fill:var(--soft);stroke:var(--line)}
+.arch .bx rect{fill:#fff;stroke:#c9cfd4}
+.arch .bx rect.acc{stroke:var(--accent)}
+.arch .h{fill:var(--fg);font-size:14px;font-weight:700}
+.arch .m{fill:var(--muted);font-size:12px}
+.arch .cap{fill:var(--accent);font-family:var(--mono);font-size:11px}
+.arch .ga{fill:var(--accent)}
+.arch .gb{fill:#fff;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+.arch .gt{fill:#fff;font-size:12px;font-weight:700}
+.arch .ln{fill:none;stroke:#8a939b;stroke-width:1.5}
+.arch .lna,.arch .lnb{fill:none;stroke:var(--accent);stroke-width:2}
+.arch .lnb{stroke-dasharray:5 4}
+.arch .hd{fill:#8a939b}.arch .hda{fill:var(--accent)}
+.arch .ta{fill:var(--accent);font-size:12px;font-weight:700}
 @media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
   nav{position:sticky;top:env(safe-area-inset-top,0px);right:auto;border-radius:0;border-width:0 0 1px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));order:-1}
@@ -194,20 +225,21 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <a href="https://github.com/eunsu7997/gpu-queue-lab" target="_blank" rel="noopener">저장소 보기 ↗</a>
     </article>
     <article class="proj">
-      <div class="ph"><b>KubeLLM-Ops<span class="wip">진행 중</span></b><small>LLM 서빙</small></div>
+      <div class="ph"><b>KubeLLM-Ops</b><small>LLM 서빙</small></div>
       <dl>
-        <dt>문제</dt><dd>LLM 서버가 죽거나 느려졌을 때, 운영자가 알아채고 자동으로 복구되는지 확인할 방법이 필요했습니다.</dd>
-        <dt>한 일</dt><dd>FastAPI 게이트웨이 뒤에 vLLM 서빙을 두고 쿠버네티스 probe로 상태를 확인하게 했습니다. Prometheus·Grafana로 응답 지연(TTFT, TPOT)을 보고, Pod를 일부러 죽이는 장애 실험과 부하 테스트를 했습니다.</dd>
-        <dt>결과</dt><dd class="num">Pod 삭제 후 약 9s 내 복구</dd>
+        <dt>문제</dt><dd>GPU 한 장짜리 LLM 서버는 요청이 몰리면 느려지거나 실패하는데, <code>/health</code>는 계속 200을 돌려줘서 "살아 있지만 못 쓰는" 상태를 놓치기 쉽습니다.</dd>
+        <dt>한 일</dt><dd>FastAPI 게이트웨이와 vLLM(Qwen2.5-0.5B, RTX 4060)을 Docker와 k3s에서 운영했습니다. 1토큰 추론을 2초 기한으로 보내는 readiness를 liveness와 분리하고, 과부하 때 429와 Retry-After로 막는 동시성 제한과 제한된 재시도를 넣었습니다. 실패한 요청까지 분모에 넣어 SLO를 판정하고, Prometheus·Grafana·DCGM으로 관측하며 Pod 삭제, 모델 로드 실패, GPU 부족 장애를 일부러 냈습니다.</dd>
+        <dt>결과</dt><dd class="num">엔진 정지 감지 150s 넘게 못 함 → 13.9s · 최종 오류율 25% → 0% · Pod 삭제 후 새 Pod Ready 83.5s</dd>
+        <dt>배운 점</dt><dd>120분 장시간 관측에서 7,190건이 성공했지만, 미리 정한 기준에 걸려 FAIL로 판정했고 기준은 바꾸지 않았습니다.</dd>
       </dl>
-      <p class="tags"><span>vLLM</span><span>FastAPI</span><span>Docker Compose</span><span>kind</span><span>Prometheus</span><span>Grafana</span></p>
-      <p class="sub note">집 PC(RTX 4060)에서 마무리 중이라 저장소는 정리 후 공개합니다.</p>
+      <p class="tags"><span>vLLM</span><span>FastAPI</span><span>k3s</span><span>Prometheus</span><span>Grafana</span><span>DCGM</span><span>Alertmanager</span></p>
+      <p class="links"><a href="https://github.com/eunsu7997/kubellm-ops-public" target="_blank" rel="noopener">저장소 보기 ↗</a><a href="https://eunsu7997.github.io/kubellm-ops-v17.pdf" target="_blank" rel="noopener">발표 자료 32장 (PDF) ↗</a></p>
     </article>
     <article class="proj">
       <div class="ph"><b>GPU Deploy Guard</b><small>배포 전 검사</small></div>
       <dl>
         <dt>문제</dt><dd>GPU·LLM 워크로드는 배포한 뒤에야 "자원이 안 맞아 안 뜬다"는 걸 알게 되는 경우가 많습니다.</dd>
-        <dt>한 일</dt><dd>배포 전에 그 워크로드가 실제로 올라갈 수 있는지 검사하는 CLI를 만들고, 모든 변경을 GitHub Actions에서 자동 테스트하게 했습니다.</dd>
+        <dt>한 일</dt><dd>매니페스트와 클러스터 상태를 배포 전에 읽어, 지원 범위 안의 스케줄링 실패 조건을 미리 찾아내는 Python CLI를 만들었습니다. 모든 변경은 GitHub Actions에서 자동 테스트합니다.</dd>
         <dt>결과</dt><dd class="num">테스트 509개 · CI 통과</dd>
       </dl>
       <p class="tags"><span>Python</span><span>CLI</span><span>GitHub Actions</span><span>Kubernetes</span></p>
@@ -224,15 +256,54 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <a href="https://github.com/eunsu7997/incident-copilot" target="_blank" rel="noopener">저장소 보기 ↗</a>
     </article>
   </div>
+  <figure class="arch">
+    <figcaption><b>GPU Queue Lab 구조</b><span>두 팀이 GPU 4개를 나눠 갖되, 쉬는 몫은 서로 빌려 쓰고 주인이 오면 되찾습니다.</span></figcaption>
+    <div class="chart-box">
+    <svg viewBox="0 0 960 290" role="img" aria-label="team-a와 team-b의 작업이 각 팀 LocalQueue를 거쳐 ClusterQueue로 들어가고, 두 ClusterQueue는 cohort gpu-pool로 묶여 있다. team-a는 자기 몫 GPU 2개를 쓰고, team-b가 쉬면 team-b 몫 2개도 빌려 쓴다. team-b가 돌아오면 선점으로 되찾는다.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="hd"/></marker>
+        <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="hda"/></marker>
+      </defs>
+      <rect x="420" y="18" width="230" height="262" rx="10" class="cohort"/>
+      <text x="535" y="272" text-anchor="middle" class="cap">cohort: gpu-pool</text>
+      <rect x="740" y="18" width="205" height="262" rx="10" class="pool"/>
+      <text x="842" y="40" text-anchor="middle" class="cap">GPU 4개 (노드 2대)</text>
+      <g class="bx">
+        <rect x="16" y="52" width="160" height="68" rx="6"/><rect x="226" y="52" width="160" height="68" rx="6"/><rect x="435" y="52" width="200" height="68" rx="6" class="acc"/>
+        <rect x="16" y="172" width="160" height="68" rx="6"/><rect x="226" y="172" width="160" height="68" rx="6"/><rect x="435" y="172" width="200" height="68" rx="6"/>
+      </g>
+      <text x="96" y="82" text-anchor="middle" class="h">team-a 작업</text><text x="96" y="102" text-anchor="middle" class="m">Job · GPU 1개씩</text>
+      <text x="306" y="82" text-anchor="middle" class="h">LocalQueue</text><text x="306" y="102" text-anchor="middle" class="m">team-a/gpu-queue</text>
+      <text x="535" y="82" text-anchor="middle" class="h">team-a-cq</text><text x="535" y="102" text-anchor="middle" class="m">기본 2 · 빌림 최대 +2</text>
+      <text x="96" y="202" text-anchor="middle" class="h">team-b 작업</text><text x="96" y="222" text-anchor="middle" class="m">Job · GPU 1개씩</text>
+      <text x="306" y="202" text-anchor="middle" class="h">LocalQueue</text><text x="306" y="222" text-anchor="middle" class="m">team-b/gpu-queue</text>
+      <text x="535" y="202" text-anchor="middle" class="h">team-b-cq</text><text x="535" y="222" text-anchor="middle" class="m">기본 2 · 빌림 최대 +2</text>
+      <path d="M176,86 H222" class="ln" marker-end="url(#ah)"/><path d="M386,86 H431" class="ln" marker-end="url(#ah)"/>
+      <path d="M176,206 H222" class="ln" marker-end="url(#ah)"/><path d="M386,206 H431" class="ln" marker-end="url(#ah)"/>
+      <g class="gpu"><rect x="760" y="60" width="78" height="52" rx="5" class="ga"/><rect x="848" y="60" width="78" height="52" rx="5" class="ga"/>
+      <rect x="760" y="180" width="78" height="52" rx="5" class="gb"/><rect x="848" y="180" width="78" height="52" rx="5" class="gb"/></g>
+      <text x="799" y="91" text-anchor="middle" class="gt">GPU</text><text x="887" y="91" text-anchor="middle" class="gt">GPU</text>
+      <text x="799" y="211" text-anchor="middle" class="m">GPU</text><text x="887" y="211" text-anchor="middle" class="m">GPU</text>
+      <text x="842" y="130" text-anchor="middle" class="m">team-a 몫</text><text x="842" y="250" text-anchor="middle" class="m">team-b 몫</text>
+      <path d="M635,86 H756" class="lna" marker-end="url(#aha)"/>
+      <path d="M635,104 C735,104 725,196 756,196" class="lnb" marker-end="url(#aha)"/>
+      <text x="680" y="150" text-anchor="middle" class="ta">쉬면</text><text x="680" y="166" text-anchor="middle" class="ta">빌려 씀</text>
+      <path d="M635,222 H756" class="ln" marker-end="url(#ah)"/>
+      <text x="694" y="240" text-anchor="middle" class="m">돌아오면</text><text x="694" y="255" text-anchor="middle" class="m">선점으로 되찾음</text>
+    </svg>
+    </div>
+    <p class="src">설정 원본: <a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/manifests/kueue/02-cluster-queues.yaml" target="_blank" rel="noopener">ClusterQueue 매니페스트 ↗</a> · 되찾는 데 걸린 시간 약 5초 (실제 GPU 기준)</p>
+  </figure>
       </section>
       <section class="sec" id="results">
   <div class="head"><h3>숫자로 본 결과</h3><span>Results</span></div>
-  <p>GPU Queue Lab의 같은 실험을 시뮬레이션, 집 PC 클러스터, 실제 GPU에서 다시 돌렸습니다.</p>
+  <p>GPU Queue Lab과 KubeLLM-Ops에서 직접 돌려 잰 숫자입니다. 숫자 아래 링크에서 원본 기록을 볼 수 있습니다.</p>
   <hr class="rule">
   <div class="big3">
-    <div class="stat"><div class="v">243<em>→</em>121s</div><div class="k">쉬는 팀 GPU를 빌려 쓰자 작업 4개 완료 시간이 절반으로</div><div class="env">KWOK + 실제 Kueue · 집 PC kind에서 250s → 124s로 재현</div></div>
-    <div class="stat"><div class="v">50<em>→</em>98%</div><div class="k">같은 조건에서 평균 GPU 사용률</div><div class="env">KWOK + 실제 Kueue</div></div>
-    <div class="stat"><div class="v">178<em>→</em>12s</div><div class="k">선점당한 작업이 잃는 시간, 체크포인트 재개로 단축</div><div class="env">실제 워크로드 v2</div></div>
+    <div class="stat"><div class="v">243<em>→</em>121s</div><div class="k">쉬는 팀 GPU를 빌려 쓰자 작업 4개 완료 시간이 절반으로</div><div class="env">KWOK + 실제 Kueue · 집 PC kind에서 250s → 124s로 재현</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/sim/RESULTS.md" target="_blank" rel="noopener">시뮬레이션 기록 ↗</a><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/kind/RESULTS.md" target="_blank" rel="noopener">kind 기록 ↗</a></div></div>
+    <div class="stat"><div class="v">50<em>→</em>98%</div><div class="k">같은 조건에서 평균 GPU 사용률</div><div class="env">KWOK + 실제 Kueue</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/sim/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
+    <div class="stat"><div class="v">25<em>→</em>0%</div><div class="k">LLM 서빙 최종 오류율, 과부하 때 제한된 재시도로</div><div class="env">vLLM · RTX 4060 · 40요청</div><div class="ev"><a href="https://github.com/eunsu7997/kubellm-ops-public/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
+    <div class="stat"><div class="v">178<em>→</em>12s</div><div class="k">선점당한 작업이 잃는 시간, 체크포인트 재개로 단축</div><div class="env">RTX 4060 · PyTorch 학습 · 3회 평균</div><div class="ev"><a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/real-gpu-v2/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></div></div>
   </div>
   <figure class="chart">
     <figcaption><b>사용 중인 GPU 수 (총 4개)</b><span>team-a가 GPU 1개짜리 작업 4개를 제출, team-b는 쉬는 상황</span></figcaption>
@@ -245,9 +316,9 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
       <text x="504.4" y="112.0" class="t4" text-anchor="middle">엄격한 할당량 · 2개만 사용 · 243s 완료</text>
     </svg>
     </div>
-    <p class="src">출처: GPU Queue Lab S1·S4 실험, KWOK 가짜 노드 + 실제 Kueue v0.20 (2026.10)</p>
+    <p class="src">출처: GPU Queue Lab S1·S4 실험, KWOK 가짜 노드 + 실제 Kueue v0.20 (2026.10) · <a href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/sim/RESULTS.md" target="_blank" rel="noopener">원본 기록 ↗</a></p>
   </figure>
-  <p class="more"><b>함께 확인한 것</b> RTX 4060을 4개로 쪼개(time-slicing) 동시에 돌리면 혼자 돌릴 때보다 처리량이 24% 낮았습니다. GPU를 나눠 쓰는 데도 비용이 있다는 근거입니다.</p>
+  <p class="more"><b>함께 확인한 것</b> RTX 4060을 4개로 쪼개(time-slicing) 동시에 돌리면 혼자 돌릴 때보다 처리량이 24% 낮았습니다. GPU를 나눠 쓰는 데도 비용이 있다는 근거입니다. <a class="inl" href="https://github.com/eunsu7997/gpu-queue-lab/blob/main/evidence/real-gpu/RESULTS.md" target="_blank" rel="noopener">측정 기록 ↗</a></p>
   <p class="sub">한계: 시뮬레이션은 노드 2대·팀 2개 규모이고, WSL2에서는 MPS를 실행할 수 없어 측정하지 못했습니다.</p>
       </section>
       <section class="sec" id="about">
@@ -269,6 +340,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
     <dl class="timeline">
       <dt>3년 5개월</dt><dd>ITS 시설물 유지관리<small>CCTV·VDS·VMS·VLS 점검과 장애 복구</small></dd>
       <dt>2026.10</dt><dd>GPU Queue Lab 완성<small>시뮬레이션 → 집 PC kind → 실제 GPU까지 같은 실험 재현</small></dd>
+      <dt>2026.10</dt><dd>KubeLLM-Ops 완성<small>vLLM 서빙을 Docker·k3s에서 운영하고 장애·과부하 실험, 32장 발표 자료(2026.12)까지 정리</small></dd>
       <dt>2026.10</dt><dd>AI 대회 2건 출전<small>SK hynix AI 해커톤(AI Incident Copilot 출품), AI TOP 100 예선</small></dd>
       <dt>2026.12</dt><dd>SK 알레프 AI 인프라 과정 수료 예정<small>집 PC(RTX 4060)에서 vLLM 서빙과 실제 GPU 검증 병행</small></dd>
     </dl>
@@ -278,7 +350,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
     <div><b>컨테이너·오케스트레이션</b><span>Kubernetes · kind · k3s · Docker · Docker Compose</span></div>
     <div><b>GPU·스케줄링</b><span>Kueue · NVIDIA device plugin · time-slicing · KWOK</span></div>
     <div><b>LLM 서빙</b><span>vLLM · FastAPI</span></div>
-    <div><b>관측·자동화</b><span>Prometheus · Grafana · GitHub Actions · Python · PowerShell</span></div>
+    <div><b>관측·자동화</b><span>Prometheus · Grafana · DCGM · Alertmanager · GitHub Actions · Python</span></div>
   </div>
       </section>
       <section class="sec" id="contact">
@@ -289,6 +361,7 @@ footer span:last-child{font-family:var(--mono);color:var(--muted)}
     <div class="mail"><span class="addr" id="mail">eunsu7997@naver.com</span><button type="button" id="copy">복사</button></div>
     <a href="https://github.com/eunsu7997" target="_blank" rel="noopener">GitHub <span>eunsu7997 ↗</span></a>
     <a href="https://github.com/eunsu7997/gpu-queue-lab" target="_blank" rel="noopener">GPU Queue Lab <span>repo ↗</span></a>
+    <a href="https://github.com/eunsu7997/kubellm-ops-public" target="_blank" rel="noopener">KubeLLM-Ops <span>repo ↗</span></a>
     <a href="https://github.com/eunsu7997/incident-copilot" target="_blank" rel="noopener">AI Incident Copilot <span>repo ↗</span></a>
   </div>
       </section>
